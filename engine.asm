@@ -94,7 +94,9 @@ main PROC
 	cmp eax, RESULT_STRIKE
 	jne NoKey ; not strike? nothing
 	cmp strikes, MAX_STRIKES
-	jae Exploded
+	jae Exploded                
+	call CorruptNames ; make the wire names harder to read
+
 NoKey:
 	INVOKE Sleep, TICK_MS ; wait 50 ms
     jmp  GL ; check again
@@ -122,6 +124,7 @@ NoKey:
 	je Defused
 	cmp strikes, MAX_STRIKES
 	jae Exploded ; 3rd strike
+	call CorruptNames
 	mov dh, 10 ; Row 10
 	mov dl, 0
 	call Gotoxy
@@ -196,7 +199,21 @@ DrawStrikes PROC USES eax edx
 	call WriteString
 	ret
 DrawStrikes ENDP
-	
+
+;-----------------------------------------------------
+; CorruptNames: after strike n, replaces letter n of every
+;-----------------------------------------------------
+CorruptNames PROC USES eax ecx esi
+	movzx ecx, strikes ; letter position to damage (1 or 2)
+	mov esi, 0
+CNLoop:
+	mov eax, namePtrs[esi*TYPE namePtrs] ; address of one name
+	mov BYTE PTR [eax+ecx], '#' ; overwrite one letter
+	inc esi
+	cmp esi, NUM_COLORS
+	jb CNLoop
+	ret
+CorruptNames ENDP	
 	
 	
 END main
