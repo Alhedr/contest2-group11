@@ -188,6 +188,12 @@ NoColor:
 	call WriteString ; colors 
 	mov eax, lightGray ; goes back to the normal color
 	call SetTextColor
+	mov edx, OFFSET msgCut ; assume the wire is cut
+	cmp wireCut[esi], 1
+	je ShowCut
+	mov edx, OFFSET msgNoCut ; not cut: print blanks
+ShowCut:
+	call WriteString
 	inc esi ; next wire 
 	cmp esi, MAX_WIRES
 	jb DrawL
