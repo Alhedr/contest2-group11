@@ -138,17 +138,19 @@ NoKey:
 	jmp PinStep ; ask again
 
 Defused:
+	call PlayWinSound ; victory tune
 	mov edx, OFFSET msgWin
 	jmp EndGame
 	
 	Exploded:
-		call PlayWinSound ; victory tune
+		call PlayBoomSound ; crackle + rumble
 		call DrawStrikes ; show 3/3
 		mov edx, OFFSET msgBoom3
 		jmp EndGame
 		
 	TimeUp:
 		mov edx, OFFSET msgTimeUp
+		call PlayBoomSound ; crackle + rumble
 	
 	EndGame: 
 		push edx ; keep the msg addrs
@@ -239,6 +241,22 @@ PlayWinSound PROC USES eax ecx edx
 	INVOKE Beep, 784, 250 ; G5 (held longer)
 	ret
 PlayWinSound ENDP
+
+; PlayBoomSound: crackle (15 quick random low beeps), then a rumble
+;-----------------------------------------------------
+PlayBoomSound PROC USES eax ecx edx
+	mov ecx, 15 ; number of crackles
+Crackle:
+	push ecx ; Beep changes ECX
+	mov eax, 300
+	call RandomRange ; EAX = 0..299
+	add eax, 80 ; 80..379 Hz: low and rough
+	INVOKE Beep, eax, 30 ; 30 ms each
+	pop ecx
+	loop Crackle
+	INVOKE Beep, 60, 400 ; final low rumble
+	ret
+PlayBoomSound ENDP
 	
 	
 END main
