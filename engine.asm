@@ -19,6 +19,8 @@ msgPin BYTE "Wire cut! Enter the PIN (hex): ",0
 msgBlank BYTE "        ",0 ; erases an old PIN
 msgWrongPin BYTE "Wrong PIN! Strike. Try again.",0
 msgWin BYTE "BOMB DEFUSED! You win!",0
+msgCut BYTE " (cut)",0 ; shown after a cut wire
+msgNoCut BYTE "      ",0 ; same length, blank for uncut wires
 
 ; Wires:
 msgWire BYTE "Wire ",0
@@ -176,7 +178,11 @@ DrawL: ; Draw Loop
 	mov edx, OFFSET msgColon
 	call WriteString
 	movzx ebx, wireColors[esi] ; The color id
-	movzx eax, wireAttr[ebx] ; screen color for x wire
+	mov eax, lightGray ; after a strike: no color hint
+	cmp strikes, 0
+	ja NoColor
+	movzx eax, wireAttr[ebx] ; no strikes yet: real color
+NoColor:
 	call SetTextColor
 	mov edx, namePtrs [ebx*TYPE namePtrs] ; edx is the address of the color name
 	call WriteString ; colors 
@@ -201,7 +207,7 @@ DrawStrikes PROC USES eax edx
 DrawStrikes ENDP
 
 ;-----------------------------------------------------
-; CorruptNames: after strike n, replaces letter n of every
+; CorruptNames: after strike n, replaces letter n of every color
 ;-----------------------------------------------------
 CorruptNames PROC USES eax ecx esi
 	movzx ecx, strikes ; letter position to damage (1 or 2)
