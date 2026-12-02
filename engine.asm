@@ -3,6 +3,9 @@
 INCLUDE Irvine32.inc
 INCLUDE bomb.inc
 
+; We learned it from Microsoft's Win32 API docs: Beep(frequency in Hz, duration in ms).
+Beep PROTO, dwFreq:DWORD, dwDuration:DWORD
+
 .data
 timeLeftMs DWORD TIME_LIMIT_MS ; ms left on the timer
 startTick DWORD ? ; GetTickCount value when the game started
@@ -139,6 +142,7 @@ Defused:
 	jmp EndGame
 	
 	Exploded:
+		call PlayWinSound ; victory tune
 		call DrawStrikes ; show 3/3
 		mov edx, OFFSET msgBoom3
 		jmp EndGame
@@ -226,6 +230,15 @@ CNLoop:
 	jb CNLoop
 	ret
 CorruptNames ENDP	
+
+; PlayWinSound: short rising tune (C5, E5, G5)
+;-----------------------------------------------------
+PlayWinSound PROC USES eax ecx edx
+	INVOKE Beep, 523, 120 ; C5
+	INVOKE Beep, 659, 120 ; E5
+	INVOKE Beep, 784, 250 ; G5 (held longer)
+	ret
+PlayWinSound ENDP
 	
 	
 END main
