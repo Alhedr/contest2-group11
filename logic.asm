@@ -66,7 +66,7 @@ GenBombAttributes ENDP
 ;-----------------------------------------------------
 ; EvalRules: Evaluates colors and bombCode to set targetWire
 ;-----------------------------------------------------
-EvalRules PROC USES eax ebx edx ; Saves and restores eax, ebx, edx on stack
+EvalRules PROC USES eax ebx edx esi
     call CountColors ; AL=Red, AH=Blue, BL=Green, BH=Yellow
     
     ; Rule 1: >1 red and bombCode is odd -> cut wire 1 (2nd wire)
@@ -78,7 +78,9 @@ EvalRules PROC USES eax ebx edx ; Saves and restores eax, ebx, edx on stack
     ret
 
 CheckRule2: ; Rule 2: Last wire yellow and 0 blue -> cut wire 0 (1st wire)
-    cmp wireColors[3], WIRE_YELLOW
+    movzx esi, wireCount
+    dec esi ; Convert wire count to the last 0-based index
+    cmp wireColors[esi], WIRE_YELLOW
     jne CheckRule3
     cmp ah, 0
     jne CheckRule3
