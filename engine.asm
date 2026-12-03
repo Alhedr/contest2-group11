@@ -263,6 +263,23 @@ Crackle:
 	INVOKE Beep, 60, 400 ; final low rumble
 	ret
 PlayBoomSound ENDP
-	
+
+; FlashScreen: flashes the whole screen red/black 3 times
+FlashScreen PROC USES eax ecx
+	mov ecx, 3 ; number of flashes
+FlashLoop:
+	mov eax, white + (red * 16) ; white on red
+	call SetTextColor
+	call Clrscr ; Clrscr fills the screen with the background color
+	mov eax, 120
+	call Delay
+	mov eax, lightGray + (black * 16) ; back to normal
+	call SetTextColor
+	call Clrscr
+	mov eax, 120
+	call Delay
+	loop FlashLoop
+	ret
+FlashScreen ENDP
 	
 END main
