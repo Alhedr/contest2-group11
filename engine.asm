@@ -16,7 +16,7 @@ msgHint BYTE "Cut the correct wire, then enter the PIN. Rules: MANUAL.md", 0
 msgCode BYTE "Bomb code: ",0
 msgStrikes BYTE "Strikes: ",0
 msgOutOf BYTE "/3",0
-msgKeys BYTE "Press 1-4 to cut a wire",0
+msgKeys BYTE "Press a wire number to cut it",0
 msgBoom3 BYTE "BOOM! THREE STRIKES!!!",0
 msgPin BYTE "Wire cut! Enter the PIN (hex): ",0
 msgBlank BYTE "        ",0 ; erases an old PIN
@@ -89,9 +89,9 @@ main PROC
 	jz NoKey 
 	cmp al, '1'
 	jb NoKey ; not a wire number
-	cmp al, '4'
-	ja NoKey ; not a wire number
-	sub al, '1' ; 1-4. --> 0-3
+	sub al, '1' ; '1'-'6' --> 0-5
+	cmp al, wireCount
+	jae NoKey ; past the last wire of this game
 	movzx eax, al
 	INVOKE CutWire, eax
 	cmp eax, RESULT_OK
@@ -201,7 +201,8 @@ NoColor:
 ShowCut:
 	call WriteString
 	inc esi ; next wire 
-	cmp esi, MAX_WIRES
+	movzx eax, wireCount ; wires in this game (4-6)
+	cmp esi, eax
 	jb DrawL
 	ret
 DrawWires ENDP
