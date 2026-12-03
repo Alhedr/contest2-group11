@@ -149,7 +149,7 @@ EvalRules ENDP
 ;-----------------------------------------------------
 InitBomb PROC USES eax ecx esi
     mov strikes, 0 ; Reset strikes to 0
-    mov wireCount, MAX_WIRES ; Set wire count to maximum
+    mov wireCount, MIN_WIRES ; Keep four wires until count selection is enabled
 
     ; Clear wireCut array (0 = uncut)
     mov ecx, MAX_WIRES
