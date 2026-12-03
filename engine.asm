@@ -161,6 +161,22 @@ NoKey:
 	jmp PinStep ; ask again
 
 Defused:
+	INVOKE GetTickCount ; freeze the timer at the moment of defusing
+	sub eax, startTick ; ms since the game started
+	mov ebx, TIME_LIMIT_MS
+	sub ebx, eax ; ms left
+	mov eax, lightGreen
+	call SetTextColor ; timer and win message in green
+	mov dh, 2 ; timer row
+	mov dl, 0
+	call Gotoxy
+	mov edx, OFFSET msgTime
+	call WriteString ; "Time left: "
+	mov eax, ebx
+	mov edx, 0
+	mov ecx, 1000
+	div ecx ; seconds left
+	call WriteDec
 	call PlayWinSound ; victory tune
 	mov edx, OFFSET msgWin
 	jmp EndGame
