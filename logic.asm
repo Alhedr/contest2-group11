@@ -99,7 +99,7 @@ EvalRules ENDP
 ;-----------------------------------------------------
 ; InitBomb: Resets strikes and wire arrays
 ;-----------------------------------------------------
-InitBomb PROC
+InitBomb PROC USES eax ecx esi
     mov strikes, 0 ; Reset strikes to 0
     mov wireCount, MAX_WIRES ; Set wire count to maximum
 
