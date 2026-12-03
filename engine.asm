@@ -148,6 +148,7 @@ Defused:
 	jmp EndGame
 	
 	Exploded:
+		call FlashScreen ; red flashes
 		call PlayBoomSound ; crackle + rumble
 		call DrawStrikes ; show 3/3
 		mov edx, OFFSET msgBoom3
@@ -155,6 +156,7 @@ Defused:
 		
 	TimeUp:
 		mov edx, OFFSET msgTimeUp
+		call FlashScreen ; red flashes
 		call PlayBoomSound ; crackle + rumble
 	
 	EndGame: 
