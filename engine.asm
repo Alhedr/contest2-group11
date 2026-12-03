@@ -201,7 +201,7 @@ Defused:
 		mov dl, 0
 		call Gotoxy
 		pop edx 
-		call WriteString
+		call TypeOut ; type the final message letter by letter
 		call Crlf
 		
     
@@ -338,5 +338,21 @@ FrameLoop:
 	jb FrameLoop
 	ret
 PlayExplosion ENDP
+
+; TypeOut: prints the string at EDX one letter at a time (80 ms each)
+TypeOut PROC USES eax esi
+	mov esi, edx ; ESI walks through the string
+TypeLoop:
+	mov al, [esi] ; next character
+	cmp al, 0
+	je TypeDone ; reached the 0 at the end
+	call WriteChar
+	mov eax, 80
+	call Delay
+	inc esi
+	jmp TypeLoop
+TypeDone:
+	ret
+TypeOut ENDP
 	
 END main
