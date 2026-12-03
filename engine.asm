@@ -27,6 +27,24 @@ msgPin BYTE "Wire cut! Enter the PIN (hex): ",0
 msgBlank BYTE "        ",0 ; erases an old PIN
 msgWrongPin BYTE "Wrong PIN! Strike. Try again.",0
 msgWin BYTE "BOMB DEFUSED! You win!",0
+; Explosion frames
+boom1 BYTE "                     ",0Dh,0Ah
+      BYTE "                     ",0Dh,0Ah
+      BYTE "         (*)         ",0Dh,0Ah
+      BYTE "                     ",0Dh,0Ah
+      BYTE "                     ",0
+boom2 BYTE "                     ",0Dh,0Ah
+      BYTE "       \  |  /       ",0Dh,0Ah
+      BYTE "     -- (***) --     ",0Dh,0Ah
+      BYTE "       /  |  \       ",0Dh,0Ah
+      BYTE "                     ",0
+boom3 BYTE "   *  .  \|/  .  *   ",0Dh,0Ah
+      BYTE " .   \  (###)  /   . ",0Dh,0Ah
+      BYTE "  -- B O O M ! ! --  ",0Dh,0Ah
+      BYTE " '   /  (###)  \   ' ",0Dh,0Ah
+      BYTE "   *  '  /|\  '  *   ",0
+	  
+framePtrs DWORD boom1, boom2, boom3 ; frames in the order they play
 msgCut BYTE " (cut)",0 ; shown after a cut wire
 msgNoCut BYTE "      ",0 ; same length, blank for uncut wires
 
