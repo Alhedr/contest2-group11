@@ -6,8 +6,8 @@ ELSE
 	BOMB_INC EQU 1
 
 	; Game settings
-	MIN_WIRES = 4 ; Fixed number of wires in a range shape for flexibility
-	MAX_WIRES = 4
+	MIN_WIRES = 4
+	MAX_WIRES = 6
 	MAX_STRIKES = 3 ; 3rd mistake = game ends      
 	TIME_LIMIT_MS = 120000 ; Timer for each game (2 minutes)      
 	TICK_MS = 50 ; The loop waits 50ms every pass            
@@ -30,7 +30,7 @@ ELSE
 							
 							
 	; Declaring Variables						
-	EXTERNDEF wireCount:BYTE ; Number of wires (4)
+	EXTERNDEF wireCount:BYTE ; Number of wires (4-6)
 	EXTERNDEF wireColors:BYTE ; the color of each wire, as an array, one byte per wire 
 	EXTERNDEF wireCut:BYTE ; whether each wire is cut (1 = CUT, 0 = NOT CUT)     
 	EXTERNDEF bombCode:WORD ; the hex code 
@@ -48,4 +48,3 @@ ELSE
 
 
 ENDIF	
-
