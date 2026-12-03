@@ -167,6 +167,7 @@ Defused:
 	
 	Exploded:
 		call FlashScreen ; red flashes
+		call PlayExplosion ; explosion frames
 		call PlayBoomSound ; crackle + rumble
 		call DrawStrikes ; show 3/3
 		mov edx, OFFSET msgBoom3
@@ -175,6 +176,7 @@ Defused:
 	TimeUp:
 		mov edx, OFFSET msgTimeUp
 		call FlashScreen ; red flashes
+		call PlayExplosion ; explosion frames
 		call PlayBoomSound ; crackle + rumble
 	
 	EndGame: 
@@ -301,5 +303,24 @@ FlashLoop:
 	loop FlashLoop
 	ret
 FlashScreen ENDP
+
+; PlayExplosion: draws the 3 explosion frames, 300 ms apart
+PlayExplosion PROC USES eax edx esi
+	mov eax, yellow + (red * 16) ; yellow on red, like fire
+	call SetTextColor
+	mov esi, 0 ; frame index
+FrameLoop:
+	mov dh, 4 ; draw each frame at row 4, column 0
+	mov dl, 0
+	call Gotoxy
+	mov edx, framePtrs[esi*TYPE framePtrs] ; address of this frame
+	call WriteString
+	mov eax, 300
+	call Delay ; show it for 300 ms
+	inc esi
+	cmp esi, LENGTHOF framePtrs
+	jb FrameLoop
+	ret
+PlayExplosion ENDP
 	
 END main
