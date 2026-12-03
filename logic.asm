@@ -70,6 +70,8 @@ EvalRules PROC USES eax ebx edx esi
     call CountColors ; AL=Red, AH=Blue, BL=Green, BH=Yellow
     cmp wireCount, 5
     je FiveWireRules
+    cmp wireCount, 6
+    je SixWireRules
     
     ; Rule 1: >1 red and bombCode is odd -> cut wire 1 (2nd wire)
     cmp al, 1
@@ -106,15 +108,28 @@ FiveWireRules:
     jz FiveCheckNoRed
     mov targetWire, 4
     ret
+
 FiveCheckNoRed: cmp al, 0
     jne FiveCheckBlue
     mov targetWire, 1
     ret
+
 FiveCheckBlue: cmp ah, 1
     jne FiveDefault
     mov targetWire, 3
     ret
+
 FiveDefault: mov targetWire, 0
+    ret
+
+SixWireRules:
+    cmp bh, 0
+    jne SixDefault
+    test bombCode, 1
+    jnz SixDefault
+    mov targetWire, 2
+    ret
+SixDefault: mov targetWire, 5
     ret
 EvalRules ENDP
 
