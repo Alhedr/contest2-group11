@@ -68,6 +68,8 @@ GenBombAttributes ENDP
 ;-----------------------------------------------------
 EvalRules PROC USES eax ebx edx esi
     call CountColors ; AL=Red, AH=Blue, BL=Green, BH=Yellow
+    cmp wireCount, 5
+    je FiveWireRules
     
     ; Rule 1: >1 red and bombCode is odd -> cut wire 1 (2nd wire)
     cmp al, 1
@@ -95,6 +97,24 @@ CheckRule3: ; Rule 3: Exactly 1 green -> cut wire 2 (3rd wire)
 
 DefaultRule: ; Fallback: cut wire 3 (4th wire)
     mov targetWire, 3
+    ret
+
+FiveWireRules:
+    cmp bh, 1
+    jbe FiveCheckNoRed
+    test bombCode, 1
+    jz FiveCheckNoRed
+    mov targetWire, 4
+    ret
+FiveCheckNoRed: cmp al, 0
+    jne FiveCheckBlue
+    mov targetWire, 1
+    ret
+FiveCheckBlue: cmp ah, 1
+    jne FiveDefault
+    mov targetWire, 3
+    ret
+FiveDefault: mov targetWire, 0
     ret
 EvalRules ENDP
 
