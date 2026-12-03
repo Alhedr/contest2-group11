@@ -5,14 +5,10 @@ Wires are numbered from top to bottom. Use the section for the number of wires a
 
 ### 4 Wires
 
-1. If there is more than one **Red** wire AND the last digit of the Bomb Code is odd:
-   * Cut the **Second wire** (Wire 2/Index 1).
-2. Otherwise, if the last wire is **Yellow** AND there are no **Blue** wires:
-   * Cut the **First wire** (Wire 1/Index 0).
-3. Otherwise, if there is exactly one **Green** wire:
-   * Cut the **Third wire** (Wire 3/Index 2).
-4. Otherwise, if none of the above apply:
-   * Cut the **Fourth wire** (Wire 4/Index 3).
+1. If there is more than one **Red** wire AND the Bomb Code is odd, cut **wire 2**.
+2. Otherwise, if the last wire is **Yellow** AND there are no **Blue** wires, cut **wire 1**.
+3. Otherwise, if there is exactly one **Green** wire, cut **wire 3**.
+4. Otherwise, cut **wire 4**.
 
 ### 5 Wires
 1. If there is more than one **Yellow** wire AND the Bomb Code is odd, cut **wire 5**.
