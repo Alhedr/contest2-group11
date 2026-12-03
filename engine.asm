@@ -6,6 +6,11 @@ INCLUDE bomb.inc
 ; We learned it from Microsoft's Win32 API docs: Beep(frequency in Hz, duration in ms).
 Beep PROTO, dwFreq:DWORD, dwDuration:DWORD
 
+CODE_ROW   = 11 ; "Bomb code: XXXX"
+PROMPT_ROW = 12 ; "Press a wire number" / PIN prompt
+MSG_ROW    = 13 ; "Wrong PIN!"
+END_ROW    = 15 ; final message
+
 .data
 timeLeftMs DWORD TIME_LIMIT_MS ; ms left on the timer
 startTick DWORD ? ; GetTickCount value when the game started
@@ -45,7 +50,7 @@ main PROC
 	call Crlf
 	call Randomize ; seed the random numbers once
 	INVOKE InitBomb ; logic.asm: random wires and codes
-	mov dh, 8 ; Row 8
+	mov dh, CODE_ROW
 	mov dl, 0 ; column 0
 	call Gotoxy
 	mov edx, OFFSET msgCode
@@ -53,7 +58,7 @@ main PROC
 	movzx eax,  bombCode ; from logic.asm
 	mov ebx, 2 ; 2 bytes = 4 hex digits
 	call WriteHexB
-	mov dh, 9 ; row 9
+	mov dh, PROMPT_ROW
 	mov dl, 0 
 	call Gotoxy
 	mov edx, OFFSET msgKeys
@@ -108,14 +113,14 @@ NoKey:
 	PinStep:
 	call DrawWires ; redraw the wires
 	call DrawStrikes
-	mov dh, 9 ; Row 9
+	mov dh, PROMPT_ROW
 	mov dl, 0
 	call Gotoxy
 	mov edx, OFFSET msgPin
 	call WriteString ; "Wire cut! Enter the PIN (hex): "
 	mov edx, OFFSET msgBlank
 	call WriteString ; erase the previous attempt
-	mov dh, 9
+	mov dh, PROMPT_ROW
 	mov dl, LENGTHOF msgPin - 1 ; column right after the prompt
 	call Gotoxy
 	call ReadHex ; EAX = PIN typed (timer pauses while typing)
@@ -130,7 +135,7 @@ NoKey:
 	cmp strikes, MAX_STRIKES
 	jae Exploded ; 3rd strike
 	call CorruptNames
-	mov dh, 10 ; Row 10
+	mov dh, MSG_ROW
 	mov dl, 0
 	call Gotoxy
 	mov edx, OFFSET msgWrongPin
@@ -154,7 +159,7 @@ Defused:
 	
 	EndGame: 
 		push edx ; keep the msg addrs
-		mov dh, 12 ; Row 12
+		mov dh, END_ROW
 		mov dl, 0
 		call Gotoxy
 		pop edx 
