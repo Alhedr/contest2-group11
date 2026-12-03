@@ -145,11 +145,14 @@ SixDefault: mov targetWire, 5
 EvalRules ENDP
 
 ;-----------------------------------------------------
-; InitBomb: Resets strikes and wire arrays
+; InitBomb: Picks a wire count and resets strikes and wire arrays
 ;-----------------------------------------------------
 InitBomb PROC USES eax ecx esi
     mov strikes, 0 ; Reset strikes to 0
-    mov wireCount, MIN_WIRES ; Keep four wires until count selection is enabled
+    mov eax, MAX_WIRES - MIN_WIRES + 1
+    call RandomRange
+    add eax, MIN_WIRES
+    mov wireCount, al
 
     ; Clear wireCut array (0 = uncut)
     mov ecx, MAX_WIRES
