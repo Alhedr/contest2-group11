@@ -124,10 +124,21 @@ FiveDefault: mov targetWire, 0
 
 SixWireRules:
     cmp bh, 0
-    jne SixDefault
+    jne SixCheckLast
     test bombCode, 1
-    jnz SixDefault
+    jnz SixCheckLast
     mov targetWire, 2
+    ret
+SixCheckLast:
+    movzx esi, wireCount
+    dec esi
+    cmp wireColors[esi], WIRE_RED
+    jne SixCheckBlue
+    mov targetWire, 3
+    ret
+SixCheckBlue: cmp ah, 2
+    jb SixDefault
+    mov targetWire, 4
     ret
 SixDefault: mov targetWire, 5
     ret
